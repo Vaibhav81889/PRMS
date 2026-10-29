@@ -1,0 +1,194 @@
+﻿@page
+@model PRMS.Pages.BookAppointmentModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment - PRMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        .navbar {
+            background-color: #1F4E79;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .navbar h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                background-color: #C0402A;
+                padding: 8px 15px;
+                border-radius: 5px;
+            }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+            .form-box h2 {
+                color: #1F4E79;
+                margin-top: 0;
+                border-bottom: 2px solid #1F4E79;
+                padding-bottom: 10px;
+            }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 70px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #1F4E79;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+            .btn-submit:hover {
+                background-color: #2E75B6;
+            }
+
+        .success-message {
+            color: green;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PRMS - Book Appointment</h1>
+        <a href="javascript:history.back()">Back to Dashboard</a>
+    </div>
+
+    <div class="content">
+        <div class="form-box">
+            <h2>Book New Appointment</h2>
+
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="success-message">@Model.SuccessMessage</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="error-message">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <div class="form-group">
+                    <label>Select Patient *</label>
+                    <select name="patient_id" required>
+                        <option value="">-- Select Patient --</option>
+                        @foreach (var p in Model.Patients)
+                        {
+                            <option value="@p["patient_id"]">@p["first_name"] @p["last_name"] (P-@p["patient_id"])</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Doctor *</label>
+                    <select name="doctor_id" required>
+                        <option value="">-- Select Doctor --</option>
+                        @foreach (var d in Model.Doctors)
+                        {
+                            <option value="@d["doctor_id"]">Dr. @d["first_name"] @d["last_name"] (@d["specialization"])</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Appointment Date *</label>
+                        <input type="date" name="appointment_date" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Appointment Time *</label>
+                        <input type="time" name="appointment_time" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select name="type" required>
+                        <option value="OPD">OPD</option>
+                        <option value="Follow-up">Follow-up</option>
+                        <option value="Emergency">Emergency</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Reason for Visit</label>
+                    <textarea name="reason" placeholder="Briefly describe the reason for this appointment"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

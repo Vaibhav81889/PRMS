@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37314.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PRMS", "PRMS.csproj", "{230587ED-ACD6-4335-9158-1C73D4CED4B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PRMS.Tests", "..\PRMS.Tests\PRMS.Tests.csproj", "{7C0D0B07-D387-4618-9DE9-E0D4A51B1197}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{230587ED-ACD6-4335-9158-1C73D4CED4B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{230587ED-ACD6-4335-9158-1C73D4CED4B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{230587ED-ACD6-4335-9158-1C73D4CED4B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{230587ED-ACD6-4335-9158-1C73D4CED4B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C0D0B07-D387-4618-9DE9-E0D4A51B1197}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C0D0B07-D387-4618-9DE9-E0D4A51B1197}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C0D0B07-D387-4618-9DE9-E0D4A51B1197}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C0D0B07-D387-4618-9DE9-E0D4A51B1197}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8D0821C0-AB86-4229-9DC9-A98DE072507E}
+	EndGlobalSection
+EndGlobal

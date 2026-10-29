@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/.vs
+db
+PRMS.Tests
+appsettings.Development.json
+.env
+.git

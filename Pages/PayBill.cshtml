@@ -1,0 +1,166 @@
+﻿@page
+@model PRMS.Pages.PayBillModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay Bill - PRMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+        .navbar {
+            background-color: #1F4E79;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            background-color: #C0402A;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .box h2 {
+            color: #1F4E79;
+            margin-top: 0;
+            border-bottom: 2px solid #1F4E79;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background-color: #1F4E79;
+            color: white;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+        select {
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn-pay {
+            background-color: #1F4E79;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-pay:hover {
+            background-color: #2E75B6;
+        }
+        .success-message {
+            color: green;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .error-message {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .no-records {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PRMS - Pay Bills</h1>
+        <a href="javascript:history.back()">Back to Dashboard</a>
+    </div>
+
+    <div class="content">
+        <div class="box">
+            <h2>Pending Bills</h2>
+
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="success-message">@Model.SuccessMessage</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="error-message">@Model.ErrorMessage</div>
+            }
+
+            @if (Model.Bills.Count == 0)
+            {
+                <div class="no-records">No pending bills.</div>
+            }
+            else
+            {
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Patient</th>
+                            <th>Amount (₹)</th>
+                            <th>Payment Mode</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var b in Model.Bills)
+                        {
+                            <tr>
+                                <td>B-@b["billing_id"]</td>
+                                <td>@b["patient_name"]</td>
+                                <td>@b["total_amount"]</td>
+                                <td>
+                                    <form method="post" asp-page-handler="" style="display:flex; gap:8px; margin:0;">
+                                        <input type="hidden" name="billing_id" value="@b["billing_id"]" />
+                                        <select name="payment_mode">
+                                            <option value="Cash">Cash</option>
+                                            <option value="Card">Card</option>
+                                            <option value="UPI">UPI</option>
+                                            <option value="Insurance">Insurance</option>
+                                            <option value="Online">Online</option>
+                                        </select>
+                                        <button type="submit" class="btn-pay">Pay</button>
+                                    </form>
+                                </td>
+                                <td></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</body>
+</html>

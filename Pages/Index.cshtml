@@ -1,0 +1,169 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Record Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        .navbar {
+            background-color: #1F4E79;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .navbar h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                background-color: #C0402A;
+                padding: 8px 15px;
+                border-radius: 5px;
+            }
+
+        .hero {
+            background-color: #1F4E79;
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+            .hero h2 {
+                margin: 0 0 10px 0;
+                font-size: 30px;
+            }
+
+            .hero p {
+                margin: 0;
+                font-size: 16px;
+                opacity: 0.9;
+            }
+
+        .content {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            line-height: 1.7;
+            color: #333;
+        }
+
+            .content h3 {
+                color: #1F4E79;
+                border-bottom: 2px solid #1F4E79;
+                padding-bottom: 8px;
+            }
+
+            .content ul {
+                padding-left: 20px;
+            }
+
+        .role-box {
+            background-color: #EBF3FB;
+            padding: 15px 20px;
+            border-left: 4px solid #1F4E79;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+            .role-box b {
+                color: #1F4E79;
+            }
+
+        .btn-login {
+            display: inline-block;
+            background-color: #1F4E79;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+            .btn-login:hover {
+                background-color: #2E75B6;
+            }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PRMS - Patient Record Management System</h1>
+        <a href="/Login">Login</a>
+    </div>
+
+    <div class="hero">
+        <h2>Welcome to PRMS</h2>
+        <p>Digital patient records, appointments, and billing for hospitals and clinics</p>
+    </div>
+
+    <div class="content">
+        <h3>About This System</h3>
+        <p>
+            Many hospitals and clinics still rely on manual, paper-based record keeping, which is
+            time-consuming and prone to errors. This Patient Record Management System is a web-based
+            solution that digitizes hospital operations, from patient registration to billing.
+        </p>
+        <p>
+            Staff can maintain accurate digital records, schedule appointments, track medical history,
+            and manage billing from a single centralized platform.
+        </p>
+
+        <h3>Key Features</h3>
+        <ul>
+            <li>Secure, role-based login for Admin, Doctor, Employee, and Patient</li>
+            <li>Patient registration and demographic record keeping</li>
+            <li>Doctor management with specialization and consultation fee tracking</li>
+            <li>Appointment booking linking patients with doctors</li>
+            <li>Itemized billing covering consultation, tests, medicine, and room charges</li>
+        </ul>
+
+        <h3>User Roles</h3>
+        <div class="role-box">
+            <b>Administrator:</b> Registers doctors, views all patients, books appointments, and generates bills.
+        </div>
+        <div class="role-box">
+            <b>Doctor:</b> Views patient records and appointment schedules.
+        </div>
+        <div class="role-box">
+            <b>Employee:</b> Handles front-desk operations such as patient registration and appointment booking.
+        </div>
+        <div class="role-box">
+            <b>Patient:</b> Views personal details and billing information.
+        </div>
+
+        <a href="/Login" class="btn-login">Login to Continue</a>
+    </div>
+
+    <div class="footer">
+        © 2026 Patient Record Management System | MCA Project - MCSP232
+    </div>
+</body>
+</html>

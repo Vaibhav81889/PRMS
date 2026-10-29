@@ -1,0 +1,173 @@
+﻿@page
+@model PRMS.Pages.ViewPatientsModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Patients - PRMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+        .navbar {
+            background-color: #1F4E79;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            background-color: #C0402A;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .top-bar h2 {
+            color: #1F4E79;
+            margin: 0;
+        }
+        .btn-add {
+            background-color: #1F4E79;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .btn-add:hover {
+            background-color: #2E75B6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        thead {
+            background-color: #1F4E79;
+            color: white;
+        }
+        thead th {
+            padding: 14px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+        }
+        tbody tr:hover {
+            background-color: #EBF3FB;
+        }
+        tbody td {
+            padding: 12px 15px;
+            font-size: 14px;
+            color: #333;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .no-records {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 16px;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-male {
+            background-color: #D6EAF8;
+            color: #1A5276;
+        }
+        .badge-female {
+            background-color: #FDEDEC;
+            color: #922B21;
+        }
+        .badge-other {
+            background-color: #E8F8F5;
+            color: #1E8449;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PRMS - All Patients</h1>
+        <a href="javascript:history.back()">Back to Dashboard</a>
+    </div>
+
+    <div class="content">
+        <div class="top-bar">
+            <h2>Registered Patients (@Model.Patients.Count)</h2>
+            <a href="/PatientRegistration" class="btn-add">+ Add New Patient</a>
+        </div>
+
+        @if (Model.Patients.Count == 0)
+        {
+            <div class="no-records">No patients registered yet. Click Add New Patient to register.</div>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient ID</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Date of Birth</th>
+                        <th>Blood Group</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Registered On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Patients.Count; i++)
+                    {
+                        var p = Model.Patients[i];
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>P-@p["patient_id"]</td>
+                            <td>@p["first_name"] @p["last_name"]</td>
+                            <td>
+                                <span class="badge @(p["gender"].ToString() == "Male" ? "badge-male" : p["gender"].ToString() == "Female" ? "badge-female" : "badge-other")">
+                                    @p["gender"]
+                                </span>
+                            </td>
+                            <td>@p["date_of_birth"]</td>
+                            <td>@(string.IsNullOrEmpty(p["blood_group"].ToString()) ? "-" : p["blood_group"].ToString())</td>
+                            <td>@p["phone"]</td>
+                            <td>@(string.IsNullOrEmpty(p["city"].ToString()) ? "-" : p["city"].ToString())</td>
+                            <td>@Convert.ToDateTime(p["registered_at"]).ToString("dd MMM yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</body>
+</html>

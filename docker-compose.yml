@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:8.0
+    command: --lower-case-table-names=1
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 120s
+
+  web:
+    build: .
+    image: prms-web
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ConnectionStrings__PRMSConnection: Server=db;Database=prms;Uid=root;Pwd=${MYSQL_ROOT_PASSWORD};
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

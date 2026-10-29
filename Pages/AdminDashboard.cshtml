@@ -1,0 +1,145 @@
+﻿@page
+@model PRMS.Pages.AdminDashboardModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - PRMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+
+        .navbar {
+            background-color: #1F4E79;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .navbar h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                background-color: #C0402A;
+                padding: 8px 15px;
+                border-radius: 5px;
+            }
+
+        .content {
+            padding: 30px;
+        }
+
+        .welcome {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+            .welcome h2 {
+                color: #1F4E79;
+                margin: 0;
+            }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            .card h3 {
+                color: #1F4E79;
+                margin: 10px 0 5px 0;
+            }
+
+            .card p {
+                color: #666;
+                margin: 0;
+                font-size: 13px;
+            }
+
+        .card-icon {
+            font-size: 40px;
+        }
+
+        .card:hover {
+            background-color: #EBF3FB;
+            transform: translateY(-3px);
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>PRMS - Admin Dashboard</h1>
+        <a href="/Login">Logout</a>
+    </div>
+
+    <div class="content">
+        <div class="welcome">
+            <h2>Welcome, Administrator!</h2>
+            <p>Patient Record Management System - Control Panel</p>
+        </div>
+
+        <div class="cards">
+            <div class="card" onclick="window.location.href='/DoctorRegistration'">
+                <div class="card-icon">👨‍⚕️</div>
+                <h3>Doctors</h3>
+                <p>Manage doctor records</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Employees</h3>
+                <p>Manage staff records</p>
+            </div>
+            <div class="card" onclick="window.location.href='/ViewPatients'">
+                <div class="card-icon">🏥</div>
+                <h3>Patients</h3>
+                <p>View patient records</p>
+            </div>
+            <div class="card" onclick="window.location.href='/BookAppointment'">
+                <div class="card-icon">📅</div>
+                <h3>Appointments</h3>
+                <p>View appointments</p>
+            </div>
+            <div class="card" onclick="window.location.href='/GenerateBilling'">
+                <div class="card-icon">💰</div>
+                <h3>Billing</h3>
+                <p>Manage billing</p>
+            </div>
+            <div class="card" onclick="window.location.href='/PayBill'">
+                <div class="card-icon">💳</div>
+                <h3>Pay Bills</h3>
+                <p>Record bill payments</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Reports</h3>
+                <p>View system reports</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

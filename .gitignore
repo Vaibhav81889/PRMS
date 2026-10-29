@@ -1,0 +1,19 @@
+
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Development settings that may contain secrets
+appsettings.Development.json
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# User-specific files
+*.user
+*.suo
