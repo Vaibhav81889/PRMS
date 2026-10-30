@@ -7,16 +7,16 @@ namespace PRMS.Pages
     public class LoginModel : PageModel
     {
         private readonly MySqlConnection _connection;
+        private readonly ILogger<LoginModel> _logger;
         public string ErrorMessage { get; set; } = "";
 
-        public LoginModel(MySqlConnection connection)
+        public LoginModel(MySqlConnection connection, ILogger<LoginModel> logger)
         {
             _connection = connection;
+            _logger = logger;
         }
 
-        public void OnGet()
-        {
-        }
+        public void OnGet() { }
 
         public IActionResult OnPost(string username, string password)
         {
@@ -24,41 +24,67 @@ namespace PRMS.Pages
             {
                 _connection.Open();
 
-                string query = "SELECT user_id, role FROM tblUser WHERE username=@username AND password_hash=@password AND is_active=1";
+                int userId = 0;
+                string role = "";
+                string storedHash = "";
 
-                MySqlCommand cmd = new MySqlCommand(query, _connection);
-                cmd.Parameters.AddWithValue("@username", username);
-                cmd.Parameters.AddWithValue("@password", password);
-
-                MySqlDataReader reader = cmd.ExecuteReader();
-
-                if (reader.Read())
+                using (var cmd = new MySqlCommand(
+                    "SELECT user_id, role, password_hash FROM tblUser WHERE username=@username AND is_active=1",
+                    _connection))
                 {
-                    string role = reader["role"].ToString();
-                    int userId = Convert.ToInt32(reader["user_id"]);
-
-                    reader.Close();
-                    _connection.Close();
-
-                    // Redirect based on role
-                    if (role == "admin")
-                        return RedirectToPage("/AdminDashboard");
-                    else if (role == "doctor")
-                        return RedirectToPage("/DoctorDashboard");
-                    else if (role == "patient")
-                        return RedirectToPage("/PatientDashboard");
-                    else if (role == "employee")
-                        return RedirectToPage("/EmployeeDashboard");
+                    cmd.Parameters.AddWithValue("@username", username);
+                    using var reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        userId = Convert.ToInt32(reader["user_id"]);
+                        role = reader["role"].ToString() ?? "";
+                        storedHash = reader["password_hash"].ToString() ?? "";
+                    }
                 }
 
-                reader.Close();
+                bool valid = false;
+                if (userId != 0)
+                {
+                    if (storedHash.StartsWith("$2"))
+                    {
+                        valid = BCrypt.Net.BCrypt.Verify(password, storedHash);
+                    }
+                    else if (storedHash == password)
+                    {
+                        // Legacy plain-text password: accept once, then upgrade to a hash
+                        valid = true;
+                        using var upd = new MySqlCommand(
+                            "UPDATE tblUser SET password_hash=@h WHERE user_id=@id", _connection);
+                        upd.Parameters.AddWithValue("@h", BCrypt.Net.BCrypt.HashPassword(password));
+                        upd.Parameters.AddWithValue("@id", userId);
+                        upd.ExecuteNonQuery();
+                        _logger.LogInformation("Upgraded password hash for user {UserId}", userId);
+                    }
+                }
+
                 _connection.Close();
-                ErrorMessage = "Invalid username or password. Please try again.";
-                return Page();
+
+                if (!valid)
+                {
+                    _logger.LogWarning("Failed login for username {Username}", username);
+                    ErrorMessage = "Invalid username or password. Please try again.";
+                    return Page();
+                }
+
+                return role switch
+                {
+                    "admin" => RedirectToPage("/AdminDashboard"),
+                    "doctor" => RedirectToPage("/DoctorDashboard"),
+                    "patient" => RedirectToPage("/PatientDashboard"),
+                    "employee" => RedirectToPage("/EmployeeDashboard"),
+                    _ => Page()
+                };
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Connection error: " + ex.Message;
+                if (_connection.State == System.Data.ConnectionState.Open) _connection.Close();
+                _logger.LogError(ex, "Login error");
+                ErrorMessage = "Something went wrong. Please try again.";
                 return Page();
             }
         }
