@@ -13,6 +13,7 @@ A web application for managing hospital patient records, doctors, appointments, 
 - Payment recording for pending bills
 - Health endpoint at `/health`
 - Application logging with `ILogger`
+- BCrypt password hashing
 
 ## Tech Stack
 
@@ -104,7 +105,7 @@ erDiagram
 
 ## Known Limitations
 
-- Passwords are currently stored as plain text. Hashing with BCrypt is planned.
+- Passwords are hashed with BCrypt. Seed passwords inserted as plain text are upgraded to hashes on first login.
 - Payments are recorded in the database. No payment gateway is integrated yet.
 - Doctor, Employee, and Patient dashboards have limited features compared to Admin.
 
