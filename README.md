@@ -77,19 +77,19 @@ erDiagram
     tblUser ||--o| tblPatient : "login"
     tblUser ||--o| tblDoctor : "login"
     tblUser ||--o| tblEmployee : "login"
-    tblPatient ||--o{ tblAppointment : books
-    tblDoctor ||--o{ tblAppointment : attends
-    tblPatient ||--o{ tblMedicalRecord : has
-    tblDoctor ||--o{ tblMedicalRecord : writes
+    tblPatient ||--o{ tblAppointment : "books"
+    tblDoctor ||--o{ tblAppointment : "attends"
+    tblPatient ||--o{ tblMedicalRecord : "has"
+    tblDoctor ||--o{ tblMedicalRecord : "writes"
     tblAppointment ||--o| tblMedicalRecord : "visit"
-    tblPatient ||--o{ tblAdmission : admitted
-    tblDoctor ||--o{ tblAdmission : treats
-    tblRoom ||--o{ tblAdmission : assigned
-    tblAdmission ||--o| tblDischarge : ends
-    tblPatient ||--o{ tblBilling : billed
+    tblPatient ||--o{ tblAdmission : "admitted"
+    tblDoctor ||--o{ tblAdmission : "treats"
+    tblRoom ||--o{ tblAdmission : "assigned"
+    tblAdmission ||--o| tblDischarge : "ends"
+    tblPatient ||--o{ tblBilling : "billed"
     tblAppointment ||--o| tblBilling : "OPD bill"
     tblAdmission ||--o| tblBilling : "IPD bill"
-    tblBilling ||--o{ tblBillingItem : contains
+    tblBilling ||--o{ tblBillingItem : "contains"
 ```
 
 ## Screenshots
