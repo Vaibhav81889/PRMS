@@ -1,4 +1,4 @@
-# PRMS - Patient Record Management System
+# CareLedger- Secure Patient Records and Billing
 
 ![CI](https://github.com/Vaibhav81889/PRMS/actions/workflows/ci.yml/badge.svg)
 
